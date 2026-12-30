@@ -10,107 +10,180 @@
 <style>
 :root{--dark-blue:#0e1f40;--med-blue:#033e8c;--light-blue:#a7c1d9;--red:#d91e0d;--yellow:#f29f05;
  --bg:#fff;--surface:#f4f7fb;--ink:#0e1f40;--muted:#4a5568;--line:#d7e0ea;--card:#fff;--btn:#033e8c;--btn-ink:#fff;
+ --tip-bg:#0e1f40;--tip-ink:#fff;
  --dar:#900030;--har:#248000;--mid:#EF8A00;--rec:#217887;--sto:#1D8AD7;}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#121c2e;--ink:#eaf1f8;--muted:#a7b6c8;--line:#24344c;
- --card:#13203a;--btn:#4f87c7;--btn-ink:#06101f;--dar:#C24A72;--har:#5AAE3A;--mid:#F2A133;--rec:#4FA3B2;--sto:#5AAEE6;}}
+ --card:#13203a;--btn:#4f87c7;--btn-ink:#06101f;--tip-bg:#eaf1f8;--tip-ink:#0b1220;
+ --dar:#C24A72;--har:#5AAE3A;--mid:#F2A133;--rec:#4FA3B2;--sto:#5AAEE6;}}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
-header{background:var(--dark-blue);color:#fff;padding:2rem 1.25rem}
-.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+header{background:var(--dark-blue);color:#fff;padding:1.75rem 1.25rem}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
 header .wrap{padding:0}
-h1{font-weight:700;font-size:1.75rem;margin:0 0 .35rem}
-header p{margin:.25rem 0 0;color:#cdddee;max-width:62ch}
-main{padding:1.75rem 0 3rem}
-.lead{font-size:1.02rem;color:var(--muted);max-width:70ch}
-h2{font-weight:700;font-size:1.25rem;margin:2rem 0 .5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.stripe{height:8px}
-.card-body{padding:1rem 1.1rem 1.15rem}
-.card h3{margin:.1rem 0 .15rem;font-size:1.1rem}
-.meta{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}
-.note-sm{color:var(--muted);font-size:.8rem;margin:0 0 .6rem;font-style:italic}
-.lbl{font-size:.8rem;color:var(--muted);display:block;margin:.55rem 0 .2rem;font-weight:700}
-.btn{display:inline-block;background:transparent;color:var(--med-blue);border:1px solid var(--line);text-decoration:none;padding:.4rem .7rem;border-radius:7px;font-weight:700;font-size:.88rem;margin:.2rem .3rem .2rem 0}
-.btn:hover{background:var(--surface)}
-@media (prefers-color-scheme:dark){.btn{color:var(--btn)}}
-.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
-.note ul{margin:.4rem 0 0;padding-left:1.1rem}.note li{margin:.3rem 0}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:1.5rem 0 3rem}
+h1{font-weight:700;font-size:1.6rem;margin:0 0 .3rem}
+header p{margin:.25rem 0 0;color:#cdddee;max-width:64ch}
+main{padding:1.5rem 0 3rem}
+.controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.25rem}
+.field label{font-size:.8rem;font-weight:700;color:var(--muted)}
+select,input[type=search]{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=search]{min-width:min(360px,70vw)}
+button{font:inherit;font-weight:700;padding:.55rem 1.1rem;border:0;border-radius:8px;background:var(--btn);color:var(--btn-ink);cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.5;cursor:default}
+.status{color:var(--muted);margin:.5rem 0}
+.summary{font-weight:700;margin:1rem 0 .5rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.neg{color:var(--red)}
+.hint{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.1rem;margin-top:1.5rem;font-size:.92rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:1.4rem 0 3rem;margin-top:2rem}
 a{color:var(--med-blue)}@media (prefers-color-scheme:dark){a{color:var(--btn)}}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;vertical-align:baseline}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>Tees Valley Council Spending Over £500</h1>
-  <p>A searchable record of what the five Tees Valley councils pay, and to whom — from each council's published transparency data.</p>
+  <p>Search what the five Tees Valley councils pay, and to whom — from each council's published transparency data.</p>
 </div></header>
+
 <main class="wrap">
-  <p class="lead">Pick a council and an electoral term to search its payments by supplier, service or directorate. Each database holds one four-year council term. Figures are gross and unaudited, shown as the council published them under the Open Government Licence. Search runs in your browser via Datasette Lite; nothing is installed.</p>
-  <div class="grid">
-
-    <div class="card"><div class="stripe" style="background:var(--dar)"></div><div class="card-body">
-      <h3>Darlington</h3>
-      <p class="meta">178,039 payments · £1.27bn · 2017–2026</p>
-      <span class="lbl">Electoral term</span>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2015-2019.db">2015–2019</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2019-2023.db">2019–2023</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2023-2027.db">2023–2027 (current)</a>
-    </div></div>
-
-    <div class="card"><div class="stripe" style="background:var(--har)"></div><div class="card-body">
-      <h3>Hartlepool</h3>
-      <p class="meta">104,977 payments · £0.70bn · 2022–2026</p>
-      <p class="note-sm">Elected by thirds — terms below use the same four-year boundaries for consistency.</p>
-      <span class="lbl">Electoral term</span>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2019-2023.db">2019–2023</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2023-2027.db">2023–2027 (current)</a>
-    </div></div>
-
-    <div class="card"><div class="stripe" style="background:var(--mid)"></div><div class="card-body">
-      <h3>Middlesbrough</h3>
-      <p class="meta">712,317 payments · £3.59bn · 2010–2026</p>
-      <span class="lbl">Electoral term</span>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2007-2011.db">2007–2011</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2011-2015.db">2011–2015</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2015-2019.db">2015–2019</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2019-2023.db">2019–2023</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2023-2027.db">2023–2027 (current)</a>
-    </div></div>
-
-    <div class="card"><div class="stripe" style="background:var(--rec)"></div><div class="card-body">
-      <h3>Redcar &amp; Cleveland</h3>
-      <p class="meta">254,292 payments · £2.38bn · 2016–2026</p>
-      <span class="lbl">Electoral term</span>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2015-2019.db">2015–2019</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2019-2023.db">2019–2023</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2023-2027.db">2023–2027 (current)</a>
-    </div></div>
-
-    <div class="card"><div class="stripe" style="background:var(--sto)"></div><div class="card-body">
-      <h3>Stockton-on-Tees</h3>
-      <p class="meta">664,780 payments · £1.25bn · 2020–2026</p>
-      <span class="lbl">Electoral term</span>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2019-2023.db">2019–2023</a>
-      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2023-2027.db">2023–2027 (current)</a>
-    </div></div>
-
+  <div class="controls">
+    <div class="field">
+      <label for="council">Council</label>
+      <select id="council"></select>
+    </div>
+    <div class="field">
+      <label for="term">Electoral term</label>
+      <select id="term"></select>
+    </div>
+    <div class="field" style="flex:1 1 300px">
+      <label for="q">Search supplier, service or directorate</label>
+      <input type="search" id="q" placeholder="e.g. a supplier name" autocomplete="off">
+    </div>
+    <button id="go">Search</button>
   </div>
+  <div class="hint">Type part of a supplier, service or directorate. Multiple words must all appear. Each database is one four-year council term.</div>
 
-  <h2>About the figures</h2>
-  <div class="note"><ul>
-    <li>Each row is one payment line, exactly as the council published it. Totals are gross and unaudited — transparency figures, not statement-of-accounts totals.</li>
-    <li>The reporting threshold is £500 for all five councils. Coverage differs by council, so compare like-for-like years rather than lifetime totals.</li>
-    <li>Each database holds one four-year council term (next all-out election May 2027). A council's earliest term shows only the years it has published.</li>
-    <li>Redcar &amp; Cleveland credit notes are held separately and excluded from spend. Hartlepool elects by thirds, so its terms are a grouping, not a change of administration.</li>
-  </ul></div>
+  <div class="status" id="status"></div>
+  <div class="summary" id="summary"></div>
+  <div class="tablewrap" id="tablewrap" hidden><table id="results"><thead><tr>
+    <th>Date</th><th>Supplier</th><th class="num">Amount</th><th>Directorate</th><th>Service</th>
+  </tr></thead><tbody></tbody></table></div>
 
-  <h2>Licence and citation</h2>
-  <p>Data: Creative Commons Attribution 4.0 (CC BY 4.0), derived from the councils' Open Government Licence v3.0 releases. Code: MIT.</p>
-  <p>Neal, Peter (2026). <em>Tees Valley Council Spending Over £500 — Searchable Database.</em> Published by Redcar &amp; Cleveland Voluntary Development Agency (RCVDA). DOI: pending.</p>
+  <div class="note" id="about">
+    Figures are gross and unaudited — each council's own published transparency figures (threshold £500), shown as published under the Open Government Licence. Redcar &amp; Cleveland credit notes appear as negative amounts. Results are capped at 1,000 rows, highest first; the match count and total above cover every match.
+  </div>
 </main>
+
 <footer class="wrap">
-  <p>Published by Redcar &amp; Cleveland Voluntary Development Agency (RCVDA). Author: Peter Neal (ORCID 0009-0005-8101-5785). Contains public sector information licensed under the Open Government Licence v3.0.</p>
+  <p>Published by Redcar &amp; Cleveland Voluntary Development Agency (RCVDA). Data CC BY 4.0, derived from the councils' Open Government Licence v3.0 releases. Contains public sector information licensed under the Open Government Licence v3.0.</p>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/sql-wasm.js"></script>
+<script>
+const DATA_BASE = "data/";
+const COUNCILS = [
+  {slug:"dbc", name:"Darlington", colour:"var(--dar)", terms:[
+    ["2015–2019","dbc-2015-2019.db"],["2019–2023","dbc-2019-2023.db"],["2023–2027 (current)","dbc-2023-2027.db"]]},
+  {slug:"hbc", name:"Hartlepool", colour:"var(--har)", terms:[
+    ["2019–2023","hbc-2019-2023.db"],["2023–2027 (current)","hbc-2023-2027.db"]]},
+  {slug:"mbc", name:"Middlesbrough", colour:"var(--mid)", terms:[
+    ["2007–2011","mbc-2007-2011.db"],["2011–2015","mbc-2011-2015.db"],["2015–2019","mbc-2015-2019.db"],
+    ["2019–2023","mbc-2019-2023.db"],["2023–2027 (current)","mbc-2023-2027.db"]]},
+  {slug:"rcbc", name:"Redcar & Cleveland", colour:"var(--rec)", terms:[
+    ["2015–2019","rcbc-2015-2019.db"],["2019–2023","rcbc-2019-2023.db"],["2023–2027 (current)","rcbc-2023-2027.db"]]},
+  {slug:"sbc", name:"Stockton-on-Tees", colour:"var(--sto)", terms:[
+    ["2019–2023","sbc-2019-2023.db"],["2023–2027 (current)","sbc-2023-2027.db"]]},
+];
+const $ = id => document.getElementById(id);
+const gbp = n => (n<0?"-£":"£") + Math.abs(n).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => (s==null?"":String(s)).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+let SQL=null, dbCache=new Map(), busy=false;
+
+function fillCouncils(){
+  const cs=$("council");
+  COUNCILS.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c.name;cs.appendChild(o);});
+  cs.addEventListener("change",fillTerms); fillTerms();
+}
+function fillTerms(){
+  const c=COUNCILS[$("council").value], t=$("term"); t.innerHTML="";
+  c.terms.forEach(([label,file])=>{const o=document.createElement("option");o.value=file;o.textContent=label;t.appendChild(o);});
+}
+async function getDb(file){
+  if(dbCache.has(file)) return dbCache.get(file);
+  const url=DATA_BASE+file;
+  $("status").textContent="Loading data…";
+  const resp=await fetch(url);
+  if(!resp.ok) throw new Error("Could not load "+file+" ("+resp.status+")");
+  const buf=new Uint8Array(await resp.arrayBuffer());
+  const db=new SQL.Database(buf);
+  dbCache.set(file,db);
+  return db;
+}
+function buildMatch(q){
+  const toks=q.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean);
+  return toks.map(t=>t+"*").join(" ");
+}
+function runQuery(db,sql,params){
+  const st=db.prepare(sql); st.bind(params); const out=[];
+  while(st.step()) out.push(st.getAsObject()); st.free(); return out;
+}
+async function search(){
+  if(busy) return;
+  const q=$("q").value.trim();
+  if(q.length<2){ $("status").textContent="Type at least two characters to search."; return; }
+  busy=true; $("go").disabled=true; $("summary").textContent=""; $("tablewrap").hidden=true;
+  try{
+    const file=$("term").value;
+    const db=await getDb(file);
+    $("status").textContent="Searching…";
+    const match=buildMatch(q);
+    const agg=runQuery(db,
+      "SELECT count(*) n, COALESCE(sum(amount),0) t FROM payments WHERE id IN (SELECT rowid FROM payments_fts WHERE payments_fts MATCH $m)",
+      {$m:match})[0];
+    const rows=runQuery(db,
+      "SELECT payment_date,supplier,amount,directorate,service,stream FROM payments WHERE id IN (SELECT rowid FROM payments_fts WHERE payments_fts MATCH $m) ORDER BY amount DESC LIMIT 1000",
+      {$m:match});
+    const councilName=COUNCILS[$("council").value].name;
+    const termLabel=$("term").selectedOptions[0].textContent;
+    if(agg.n===0){
+      $("status").textContent="";
+      $("summary").textContent=`No matches for “${q}” in ${councilName} ${termLabel}.`;
+    }else{
+      $("status").textContent="";
+      $("summary").textContent=`${agg.n.toLocaleString("en-GB")} payments matching “${q}” in ${councilName} ${termLabel} — total ${gbp(agg.t)}` + (rows.length<agg.n?` (showing the largest ${rows.length})`:"");
+      const tb=$("results").querySelector("tbody"); tb.innerHTML="";
+      for(const r of rows){
+        const tr=document.createElement("tr");
+        const neg=r.amount<0?" neg":"";
+        const sup=esc(r.supplier)+(r.stream&&r.stream!=="Spend over £500"&&r.stream!=="Spend"?` <span class="muted">(${esc(r.stream)})</span>`:"");
+        tr.innerHTML=`<td>${esc(r.payment_date||"")}</td><td>${sup}</td><td class="num${neg}">${gbp(r.amount)}</td><td>${esc(r.directorate||"")}</td><td>${esc(r.service||"")}</td>`;
+        tb.appendChild(tr);
+      }
+      $("tablewrap").hidden=false;
+    }
+  }catch(e){
+    $("status").textContent="Something went wrong: "+e.message;
+  }finally{ busy=false; $("go").disabled=false; }
+}
+(async function init(){
+  fillCouncils();
+  $("status").textContent="Starting the search engine…";
+  try{
+    SQL=await initSqlJs({locateFile:f=>"https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.11.0/"+f});
+    $("status").textContent="Ready. Pick a council and term, type a search, and press Search.";
+  }catch(e){ $("status").textContent="Could not start the search engine: "+e.message; }
+  $("go").addEventListener("click",search);
+  $("q").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+})();
+</script>
 </body>
 </html>
