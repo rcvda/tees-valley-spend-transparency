@@ -66,7 +66,7 @@ def sniff_amount(headers,hn,rows,idx):
 
 con=sqlite3.connect(OUT); cur=con.cursor()
 cur.executescript("""
-DROP TABLE IF EXISTS payments; DROP TABLE IF EXISTS payments_fts;
+DROP TABLE IF EXISTS payments;
 CREATE TABLE payments(id INTEGER PRIMARY KEY, council TEXT, stream TEXT, fy TEXT, month TEXT,
  payment_date TEXT, supplier TEXT, amount REAL, directorate TEXT, service TEXT,
  category TEXT, description TEXT, trans_no TEXT, source_file TEXT);""")
@@ -105,11 +105,6 @@ for path in glob.glob(os.path.join(SPEND,"**","*.csv"),recursive=True):
             rows+=1
     except Exception as e:
         badfiles.append((rel,str(e)[:60]))
-con.commit()
-cur.executescript("""
-CREATE VIRTUAL TABLE payments_fts USING fts5(supplier,service,directorate,category,description,content='payments',content_rowid='id');
-INSERT INTO payments_fts(rowid,supplier,service,directorate,category,description)
- SELECT id,supplier,service,directorate,category,description FROM payments;""")
 con.commit()
 print(f"COUNCIL: {COUNCIL_NAME} files={files} rows={rows} sniffed={sniffed} bad={len(badfiles)}")
 for s,cnt,tot in cur.execute("SELECT stream,count(*),round(sum(amount),2) FROM payments GROUP BY stream"):

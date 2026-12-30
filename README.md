@@ -1,6 +1,6 @@
 # Tees Valley Council Spending Over £500 — Searchable Database
 
-A searchable, citable open dataset of local-authority "spending over £500" transparency payments for the five Tees Valley boroughs — Darlington, Hartlepool, Middlesbrough, Redcar & Cleveland and Stockton-on-Tees — served as SQLite and browsed in the browser with [Datasette Lite](https://lite.datasette.io), no server required.
+A searchable, citable open dataset of local-authority "spending over £500" transparency payments for the five Tees Valley boroughs — Darlington, Hartlepool, Middlesbrough, Redcar & Cleveland and Stockton-on-Tees — served as SQLite and searched directly in the browser, no server required.
 
 Published by **Redcar & Cleveland Voluntary Development Agency (RCVDA)**.
 

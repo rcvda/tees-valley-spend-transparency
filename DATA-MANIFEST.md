@@ -14,7 +14,7 @@ sensitivity: none — public transparency data
 
 # Contents
 
-One SQLite database per council per four-year electoral term — `<council>-<startYear>-<endYear>.db` (e.g. `rcbc-2019-2023.db`). Terms run on the all-out election cycle: 2007–2011, 2011–2015, 2015–2019, 2019–2023, 2023–2027 (the current term, next all-out May 2027). Each database has a `payments` table and an FTS5 search index. 15 databases, all under 100MB.
+One SQLite database per council per four-year electoral term — `<council>-<startYear>-<endYear>.db` (e.g. `rcbc-2019-2023.db`). Terms run on the all-out election cycle: 2007–2011, 2011–2015, 2015–2019, 2019–2023, 2023–2027 (the current term, next all-out May 2027). Each database has a `payments` table. 15 databases, all under 100MB.
 
 | Council | Lines | Total (as published, gross) | Coverage | Term databases |
 | --- | --- | --- | --- | --- |

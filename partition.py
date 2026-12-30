@@ -25,8 +25,6 @@ for label,fylist in groups.items():
     rowsrc=c.execute(f"SELECT {cols} FROM payments WHERE fy IN ({ph})",fylist).fetchall()
     dc.executemany(f"INSERT INTO payments({cols}) VALUES({qm})",rowsrc)
     d.commit()
-    dc.executescript("CREATE VIRTUAL TABLE payments_fts USING fts5(supplier,service,directorate,category,description,content='payments',content_rowid='id');INSERT INTO payments_fts(rowid,supplier,service,directorate,category,description) SELECT id,supplier,service,directorate,category,description FROM payments;")
-    d.commit()
     n=dc.execute("SELECT count(*) FROM payments").fetchone()[0]
     tot=dc.execute("SELECT round(sum(amount),0) FROM payments").fetchone()[0]
     yrs=len(fylist); d.close()
