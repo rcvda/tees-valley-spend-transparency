@@ -128,9 +128,16 @@ async function getDb(file){
   dbCache.set(file,db);
   return db;
 }
-function buildMatch(q){
+const SEARCH_COLS=["supplier","service","directorate","category","description"];
+function buildWhere(q){
   const toks=q.replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(Boolean);
-  return toks.map(t=>t+"*").join(" ");
+  if(!toks.length) return {where:"1",params:[]};
+  const clauses=[], params=[];
+  for(const t of toks){
+    clauses.push("("+SEARCH_COLS.map(c=>`IFNULL(${c},'') LIKE ?`).join(" OR ")+")");
+    for(const c of SEARCH_COLS) params.push("%"+t+"%");
+  }
+  return {where:clauses.join(" AND "),params};
 }
 function runQuery(db,sql,params){
   const st=db.prepare(sql); st.bind(params); const out=[];
@@ -145,13 +152,11 @@ async function search(){
     const file=$("term").value;
     const db=await getDb(file);
     $("status").textContent="Searching…";
-    const match=buildMatch(q);
+    const {where,params}=buildWhere(q);
     const agg=runQuery(db,
-      "SELECT count(*) n, COALESCE(sum(amount),0) t FROM payments WHERE id IN (SELECT rowid FROM payments_fts WHERE payments_fts MATCH $m)",
-      {$m:match})[0];
+      "SELECT count(*) n, COALESCE(sum(amount),0) t FROM payments WHERE "+where, params)[0];
     const rows=runQuery(db,
-      "SELECT payment_date,supplier,amount,directorate,service,stream FROM payments WHERE id IN (SELECT rowid FROM payments_fts WHERE payments_fts MATCH $m) ORDER BY amount DESC LIMIT 1000",
-      {$m:match});
+      "SELECT payment_date,supplier,amount,directorate,service,stream FROM payments WHERE "+where+" ORDER BY amount DESC LIMIT 1000", params);
     const councilName=COUNCILS[$("council").value].name;
     const termLabel=$("term").selectedOptions[0].textContent;
     if(agg.n===0){
