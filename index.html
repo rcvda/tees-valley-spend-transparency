@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tees Valley Council Spending Over £500</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark-blue:#0e1f40;--med-blue:#033e8c;--light-blue:#a7c1d9;--red:#d91e0d;--yellow:#f29f05;
+ --bg:#fff;--surface:#f4f7fb;--ink:#0e1f40;--muted:#4a5568;--line:#d7e0ea;--card:#fff;--btn:#033e8c;--btn-ink:#fff;
+ --dar:#900030;--har:#248000;--mid:#EF8A00;--rec:#217887;--sto:#1D8AD7;}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#121c2e;--ink:#eaf1f8;--muted:#a7b6c8;--line:#24344c;
+ --card:#13203a;--btn:#4f87c7;--btn-ink:#06101f;--dar:#C24A72;--har:#5AAE3A;--mid:#F2A133;--rec:#4FA3B2;--sto:#5AAEE6;}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+header{background:var(--dark-blue);color:#fff;padding:2rem 1.25rem}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+header .wrap{padding:0}
+h1{font-weight:700;font-size:1.75rem;margin:0 0 .35rem}
+header p{margin:.25rem 0 0;color:#cdddee;max-width:62ch}
+main{padding:1.75rem 0 3rem}
+.lead{font-size:1.02rem;color:var(--muted);max-width:70ch}
+h2{font-weight:700;font-size:1.25rem;margin:2rem 0 .5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.stripe{height:8px}
+.card-body{padding:1rem 1.1rem 1.15rem}
+.card h3{margin:.1rem 0 .15rem;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 .5rem}
+.note-sm{color:var(--muted);font-size:.8rem;margin:0 0 .6rem;font-style:italic}
+.lbl{font-size:.8rem;color:var(--muted);display:block;margin:.55rem 0 .2rem;font-weight:700;text-transform:none}
+.btn{display:inline-block;background:transparent;color:var(--med-blue);border:1px solid var(--line);text-decoration:none;padding:.4rem .7rem;border-radius:7px;font-weight:700;font-size:.88rem;margin:.2rem .3rem .2rem 0}
+.btn:hover{background:var(--surface)}
+@media (prefers-color-scheme:dark){.btn{color:var(--btn)}}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem}
+.note ul{margin:.4rem 0 0;padding-left:1.1rem}.note li{margin:.3rem 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;padding:1.5rem 0 3rem}
+a{color:var(--med-blue)}@media (prefers-color-scheme:dark){a{color:var(--btn)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Tees Valley Council Spending Over £500</h1>
+  <p>A searchable record of what the five Tees Valley councils pay, and to whom — from each council's published transparency data.</p>
+</div></header>
+<main class="wrap">
+  <p class="lead">Pick a council and a period to search its payments by supplier, service or directorate. Each council is split by political administration — one database per four-year term, with the current term by year — so each search loads fast. Figures are gross and unaudited, shown as the council published them under the Open Government Licence. Search runs in your browser via Datasette Lite; nothing is installed.</p>
+  <div class="grid">
+
+    <div class="card"><div class="stripe" style="background:var(--dar)"></div><div class="card-body">
+      <h3>Darlington</h3>
+      <p class="meta">178,039 payments · £1.27bn · 2017–2026</p>
+      <span class="lbl">By administration</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-admin-2015-2019.db">2015–2019</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-admin-2019-2023.db">2019–2023</a>
+      <span class="lbl">Current term (2023–2027), by year</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2023-2024.db">2023–24</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2024-2025.db">2024–25</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2025-2026.db">2025–26</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/dbc-2026-2027.db">2026–27</a>
+    </div></div>
+
+    <div class="card"><div class="stripe" style="background:var(--har)"></div><div class="card-body">
+      <h3>Hartlepool</h3>
+      <p class="meta">104,977 payments · £0.70bn · 2022–2026</p>
+      <p class="note-sm">Elected by thirds — periods below are a consistent grouping, not a change of administration.</p>
+      <span class="lbl">By period</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-admin-2019-2023.db">2019–2023</a>
+      <span class="lbl">Current period (2023–2027), by year</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2023-2024.db">2023–24</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2024-2025.db">2024–25</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2025-2026.db">2025–26</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/hbc-2026-2027.db">2026–27</a>
+    </div></div>
+
+    <div class="card"><div class="stripe" style="background:var(--mid)"></div><div class="card-body">
+      <h3>Middlesbrough</h3>
+      <p class="meta">712,317 payments · £3.59bn · 2010–2026</p>
+      <span class="lbl">By administration</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-admin-2007-2011.db">2007–2011</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-admin-2011-2015.db">2011–2015</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-admin-2015-2019.db">2015–2019</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-admin-2019-2023.db">2019–2023</a>
+      <span class="lbl">Current term (2023–2027), by year</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2023-2024.db">2023–24</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2024-2025.db">2024–25</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/mbc-2025-2026.db">2025–26</a>
+    </div></div>
+
+    <div class="card"><div class="stripe" style="background:var(--rec)"></div><div class="card-body">
+      <h3>Redcar &amp; Cleveland</h3>
+      <p class="meta">254,292 payments · £2.38bn · 2016–2026</p>
+      <span class="lbl">By administration</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-admin-2015-2019.db">2015–2019</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-admin-2019-2023.db">2019–2023</a>
+      <span class="lbl">Current term (2023–2027), by year</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2023-2024.db">2023–24</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2024-2025.db">2024–25</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2025-2026.db">2025–26</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/rcbc-2026-2027.db">2026–27</a>
+    </div></div>
+
+    <div class="card"><div class="stripe" style="background:var(--sto)"></div><div class="card-body">
+      <h3>Stockton-on-Tees</h3>
+      <p class="meta">664,780 payments · £1.25bn · 2020–2026</p>
+      <span class="lbl">By administration</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-admin-2019-2023.db">2019–2023</a>
+      <span class="lbl">Current term (2023–2027), by year</span>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2023-2024.db">2023–24</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2024-2025.db">2024–25</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2025-2026.db">2025–26</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://lite.datasette.io/?url=https://raw.githubusercontent.com/rcvda/tees-valley-spend-transparency/main/data/sbc-2026-2027.db">2026–27</a>
+    </div></div>
+
+  </div>
+
+  <h2>About the figures</h2>
+  <div class="note"><ul>
+    <li>Each row is one payment line, exactly as the council published it. Totals are gross and unaudited — transparency figures, not statement-of-accounts totals.</li>
+    <li>The reporting threshold is £500 for all five councils. Coverage differs by council, so compare like-for-like years rather than lifetime totals.</li>
+    <li>Redcar &amp; Cleveland credit notes are held separately and excluded from spend.</li>
+    <li>Each council is split by four-year political administration (next all-out election May 2027); the current 2023–2027 term is split by year until then. Hartlepool elects by thirds, so its periods are a grouping, not a change of administration.</li>
+  </ul></div>
+
+  <h2>Licence and citation</h2>
+  <p>Data: Creative Commons Attribution 4.0 (CC BY 4.0), derived from the councils' Open Government Licence v3.0 releases. Code: MIT.</p>
+  <p>Neal, Peter (2026). <em>Tees Valley Council Spending Over £500 — Searchable Database.</em> Published by Redcar &amp; Cleveland Voluntary Development Agency (RCVDA). DOI: pending.</p>
+</main>
+<footer class="wrap">
+  <p>Published by Redcar &amp; Cleveland Voluntary Development Agency (RCVDA). Author: Peter Neal (ORCID 0009-0005-8101-5785). Contains public sector information licensed under the Open Government Licence v3.0.</p>
+</footer>
+</body>
+</html>

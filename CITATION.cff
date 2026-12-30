@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Tees Valley Council Spending Over £500 — Searchable Database"
+type: dataset
+authors:
+  - family-names: Neal
+    given-names: Peter
+    orcid: "https://orcid.org/0009-0005-8101-5785"
+    affiliation: "Redcar & Cleveland Voluntary Development Agency (RCVDA)"
+abstract: >-
+  A searchable database of local-authority "spending over £500" transparency
+  payments for the five Tees Valley boroughs (Darlington, Hartlepool,
+  Middlesbrough, Redcar & Cleveland, Stockton-on-Tees), compiled from each
+  council's published Open Government Licence transparency releases.
+license: CC-BY-4.0
