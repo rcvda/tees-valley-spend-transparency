@@ -6,7 +6,7 @@ Published by **Redcar & Cleveland Voluntary Development Agency (RCVDA)**.
 
 ## Use it
 
-Open the landing page (GitHub Pages) and pick a council. Each database has a `payments` table and full-text search over supplier, service, directorate and category. Redcar & Cleveland, Darlington and Hartlepool are single databases covering their full span; Stockton and Middlesbrough are split — closed administrations as one database each, the current 2023–2027 administration per financial year — to keep each file fast to load.
+Open the landing page (GitHub Pages) and pick a council and term. Each database holds one four-year electoral term, with a `payments` table searchable in the browser by supplier, service, directorate and category. Every council is split the same way — one database per term (2007–2011, 2011–2015, 2015–2019, 2019–2023, 2023–2027), each holding only the years that council has published — so every file stays fast to load.
 
 ## What the data is
 
