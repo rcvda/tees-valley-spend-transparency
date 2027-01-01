@@ -1,5 +1,7 @@
 # Tees Valley Council Spending Over £500 — Searchable Database
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25854796.svg)](https://doi.org/10.5281/zenodo.25854796)
+
 A searchable, citable open dataset of local-authority "spending over £500" transparency payments for the five Tees Valley boroughs — Darlington, Hartlepool, Middlesbrough, Redcar & Cleveland and Stockton-on-Tees — served as SQLite and searched directly in the browser, no server required.
 
 Published by **Redcar & Cleveland Voluntary Development Agency (RCVDA)**.
@@ -27,6 +29,6 @@ The data licence is derived from the source, not chosen: the councils publish th
 
 ## Citation
 
-Neal, Peter (2026). *Tees Valley Council Spending Over £500 — Searchable Database.* Published by Redcar & Cleveland Voluntary Development Agency (RCVDA). DOI: _pending Zenodo release._
+Neal, Peter (2026). *Tees Valley Council Spending Over £500 — Searchable Database.* Published by Redcar & Cleveland Voluntary Development Agency (RCVDA). DOI: [10.5281/zenodo.25854796](https://doi.org/10.5281/zenodo.25854796) (concept DOI — always resolves to the latest version; this release, v1.0.0: [10.5281/zenodo.25854797](https://doi.org/10.5281/zenodo.25854797)).
 
 Contains public sector information licensed under the Open Government Licence v3.0.

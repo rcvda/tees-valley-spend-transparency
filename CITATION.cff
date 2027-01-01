@@ -13,3 +13,10 @@ abstract: >-
   Middlesbrough, Redcar & Cleveland, Stockton-on-Tees), compiled from each
   council's published Open Government Licence transparency releases.
 license: CC-BY-4.0
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25854796
+    description: Concept DOI (all versions)
+  - type: doi
+    value: 10.5281/zenodo.25854797
+    description: Version DOI (v1.0.0)
